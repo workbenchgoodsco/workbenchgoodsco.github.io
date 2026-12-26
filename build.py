@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""Static site generator for the WorkbenchGoodsCo blog (GitHub Pages)."""
+import json, os, html, datetime, pathlib
+
+BASE = os.environ.get("SITE_BASE", "https://workbenchgoodsco.github.io")
+SHOP = "https://workbenchgoodsco.etsy.com"
+OUT = pathlib.Path(__file__).parent / "docs"
+TODAY = "2026-12-26"
+E = "https://i.etsystatic.com/68510760/r/il/"
+
+P = {  # product cards: id -> (name, image path, slug)
+ "pilot_stickers": (4624931066, "Funny Pilot Sticker Sheet", "ab8027/8969190455/il_570xN.8969190455_qzck.jpg", "pilot-sticker-sheet-funny-cartoon"),
+ "pic_hoodie": (4602541401, "Pilot in Command Airplane Blueprint Hoodie", "aab773/9111977621/il_570xN.9111977621_ujwb.jpg", "pilot-in-command-hoodie-airplane"),
+ "airport_poster": (4641219139, "Custom Airport Diagram Poster", "bf5512/9064969480/il_570xN.9064969480_kdwu.jpg", "custom-airport-diagram-poster"),
+ "sectional_mug": (4646642780, "Custom Airport Sectional Chart Mug", "681d5f/9086550528/il_570xN.9086550528_dyix.jpg", "custom-airport-sectional-chart-mug"),
+ "tail_hat": (4601975194, "Personalized Tail Number Hat", "57f263/8892612874/il_570xN.8892612874_erbo.jpg", "personalized-tail-number-hat-custom"),
+ "jman_hat": (4606121691, "Journeyman Electrician Hat", "ebf1c1/8834003840/il_570xN.8834003840_86ol.jpg", "journeyman-electrician-hat-licensed"),
+ "sparky_hat": (4620366317, "Certified Sparky Trucker Hat", "c90fbe/8931432339/il_570xN.8931432339_tvp9.jpg", "certified-sparky-trucker-hat-embroidered"),
+ "elec_stickers": (4606649796, "Journeyman Electrician Sticker Sheet", "8c59ec/8892613062/il_570xN.8892613062_dlo3.jpg", "electrician-hard-hat-stickers-journeyman"),
+ "jomp_hoodie": (4611407101, "Just One More Part Hoodie", "5e01de/9065263582/il_570xN.9065263582_bcqy.jpg", "just-one-more-part-hoodie-funny-project"),
+ "garage_tumbler": (4609308967, "Garage Hours Tumbler", "26b181/8833811216/il_570xN.8833811216_1aix.jpg", "garage-hours-tumbler-funny-mechanic-gift"),
+ "mech_stickers": (4615013633, "Funny Mechanic Sticker Sheet", "ea4e66/8887237911/il_570xN.8887237911_saak.jpg", "mechanic-sticker-sheet-funny-garage"),
+ "apron": (4597585091, "Personalized Shop Apron", "ae1069/8955856216/il_570xN.8955856216_hq32.jpg", "personalized-workshop-apron-custom-name"),
+ "clamps_tee": (4596962620, "I Have Enough Clamps Tee", "831a53/8690995918/il_570xN.8690995918_oobc.jpg", "funny-woodworking-shirt-i-have-enough"),
+ "joinery_tee": (4592157587, "Joinery Chart Woodworker Tee", "d6cfe9/8673041854/il_570xN.8673041854_338n.jpg", "woodworker-shirt-in-dark-colors-joinery"),
+}
+
+TRADES = {
+ "pilots": ("For Pilots", "Cheat sheets for student pilots and aviation lovers, plus personalized pilot gifts."),
+ "electricians": ("For Electricians", "Quick-reference guides for apprentices and journeymen, plus funny electrician gifts."),
+ "mechanics": ("For Mechanics & Car People", "Garage know-how for DIYers and gearheads, plus mechanic gifts."),
+ "woodworkers": ("For Woodworkers", "Shop references for beginner and seasoned woodworkers, plus woodworking gifts."),
+}
+
+def esc(s): return html.escape(s, quote=True)
+
+def card(key):
+    pid, name, img, slug = P[key]
+    url = f"{SHOP}/listing/{pid}/{slug}"
+    return (f'<a class="card" href="{url}" rel="noopener">'
+            f'<img src="{E}{img}" alt="{esc(name)}" loading="lazy" width="570" height="570">'
+            f'<span class="card-name">{esc(name)}</span><span class="card-cta">See it on Etsy &rarr;</span></a>')
+
+def page(title, desc, path, body, jsonld=None, og_img=None):
+    canon = BASE + path
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j)}</script>' for j in (jsonld or []))
+    og = f'<meta property="og:image" content="{og_img}">' if og_img else ""
+    return f"""<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}">{og}
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{ld}
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/">WORKBENCH<span>GOODS</span>CO</a>
+<nav><a href="/guides/">Guides</a><a href="/about/">About</a><a class="shop" href="{SHOP}" rel="noopener">Shop on Etsy</a></nav>
+</div></header>
+<main class="wrap">{body}</main>
+<footer><div class="wrap">
+<p><strong>WorkbenchGoodsCo</strong> makes funny, original gifts for people who work with their hands: pilots, electricians, mechanics and woodworkers.</p>
+<p><a href="{SHOP}" rel="noopener">Visit the shop on Etsy</a> &middot; <a href="https://www.pinterest.com/workbenchgoods/" rel="noopener">Pinterest</a> &middot; <a href="/about/">About</a></p>
+<p class="small">Guides are for general reference. Always follow official sources, your manuals and local codes.</p>
+</div></footer>
+</body></html>"""
+
+# ---------------- ARTICLES ----------------
+ARTICLES = [
+ {
+  "slug": "how-to-read-a-metar",
+  "trade": "pilots",
+  "title": "How to Read a METAR: A Simple Decoder for Student Pilots",
+  "desc": "Learn how to read a METAR weather report line by line: station, time, wind, visibility, clouds, temperature, dew point and altimeter, with a real-format example.",
+  "h1": "How to Read a METAR (Without Losing Your Mind)",
+  "intro": "<p>A METAR looks like a string of code the first time you see it. Once you know the order the pieces always come in, you can read one in seconds. This guide walks through a real-format example piece by piece, so you can save it for ground school or checkride prep.</p>",
+  "sections": [
+   ("The example we'll decode", "<p class='code'>KHWD 221853Z 30008KT 10SM FEW030 18/09 A3001</p><p>Every routine METAR follows the same basic order: <em>where, when, wind, visibility, weather, sky, temperature and dew point, altimeter</em>. Some reports add remarks at the end (starting with <code>RMK</code>), but the core always comes first.</p>"),
+   ("Piece by piece", """<table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>
+<tr><td><code>KHWD</code></td><td><strong>Station.</strong> The four-letter ICAO identifier, here Hayward Executive Airport in California.</td></tr>
+<tr><td><code>221853Z</code></td><td><strong>Day and time.</strong> The 22nd of the month at 1853 Zulu (UTC). METAR times are always in Zulu.</td></tr>
+<tr><td><code>30008KT</code></td><td><strong>Wind.</strong> From 300 degrees true at 8 knots. Gusts would show as <code>G</code>, for example <code>30008G18KT</code>.</td></tr>
+<tr><td><code>10SM</code></td><td><strong>Visibility.</strong> 10 statute miles.</td></tr>
+<tr><td><code>FEW030</code></td><td><strong>Sky condition.</strong> Few clouds at 3,000 feet above ground level. Heights are in hundreds of feet.</td></tr>
+<tr><td><code>18/09</code></td><td><strong>Temperature / dew point.</strong> 18&deg;C and 9&deg;C. An <code>M</code> means minus, like <code>M02</code>.</td></tr>
+<tr><td><code>A3001</code></td><td><strong>Altimeter setting.</strong> 30.01 inches of mercury.</td></tr>
+</tbody></table>"""),
+   ("Cloud cover codes", """<table><thead><tr><th>Code</th><th>Coverage</th></tr></thead><tbody>
+<tr><td><code>SKC</code> / <code>CLR</code></td><td>Clear skies</td></tr>
+<tr><td><code>FEW</code></td><td>1/8 to 2/8 of the sky</td></tr>
+<tr><td><code>SCT</code></td><td>Scattered, 3/8 to 4/8</td></tr>
+<tr><td><code>BKN</code></td><td>Broken, 5/8 to 7/8</td></tr>
+<tr><td><code>OVC</code></td><td>Overcast, 8/8</td></tr>
+</tbody></table><p>A ceiling is the lowest broken or overcast layer, which is why <code>BKN</code> and <code>OVC</code> matter most when you're checking VFR minimums.</p>"""),
+   ("Tips that make it click", "<ul><li><strong>Watch the temperature and dew point spread.</strong> When they're within a few degrees, fog or low clouds become more likely.</li><li><strong>Remember wind is in degrees true</strong> in a METAR, while runways are numbered by magnetic heading.</li><li><strong>Read it out loud.</strong> Saying \"wind three-zero-zero at eight\" builds the habit faster than reading silently.</li><li><strong>Check the time.</strong> A METAR is an observation, not a forecast. For what's coming, check the TAF.</li></ul>"),
+  ],
+  "faq": [
+   ("What does the Z mean in a METAR?", "Z stands for Zulu time, which is Coordinated Universal Time (UTC). Convert it to your local time zone before planning."),
+   ("Is METAR wind direction true or magnetic?", "In a written METAR, wind direction is given in degrees true. ATIS and tower wind reports are magnetic."),
+   ("What is the difference between a METAR and a TAF?", "A METAR reports current observed conditions at an airport. A TAF is a forecast for the area around an airport, usually covering 24 to 30 hours."),
+  ],
+  "products": ["pilot_stickers", "pic_hoodie", "airport_poster"],
+  "pitch": "Studying for your written or checkride? These pilot gifts from our shop make great rewards for getting through ground school.",
+ },
+ {
+  "slug": "wire-gauge-amp-chart",
+  "trade": "electricians",
+  "title": "Wire Gauge Amp Chart: What Size Wire for 15, 20, 30, 40 and 55 Amps",
+  "desc": "A simple wire gauge amp chart for copper NM-B cable: 14 AWG for 15 amps, 12 AWG for 20 amps, 10 AWG for 30 amps and more, with common uses for each size.",
+  "h1": "Wire Gauge Amp Chart for Common Home Circuits",
+  "intro": "<p>Choosing the right wire size keeps a circuit safe and keeps a breaker from being asked to do more than the wire can handle. This quick reference covers the most common residential copper wire sizes, what amperage they're typically used for, and where you'll usually see each one.</p>",
+  "sections": [
+   ("The chart", """<table><thead><tr><th>Wire size</th><th>Typical breaker</th><th>Common uses</th></tr></thead><tbody>
+<tr><td><strong>14 AWG</strong></td><td>15 A</td><td>General lighting and standard outlet circuits</td></tr>
+<tr><td><strong>12 AWG</strong></td><td>20 A</td><td>Kitchen, bathroom and laundry circuits</td></tr>
+<tr><td><strong>10 AWG</strong></td><td>30 A</td><td>Electric dryers and many water heaters</td></tr>
+<tr><td><strong>8 AWG</strong></td><td>40 A</td><td>Ranges and cooktops</td></tr>
+<tr><td><strong>6 AWG</strong></td><td>55 A</td><td>Subpanels and larger AC units</td></tr>
+</tbody></table><p class='small'>Values are for copper NM-B (Romex-style) cable, which is limited to the 60&deg;C ampacity column. Always follow the NEC, the equipment's nameplate and your local code.</p>"""),
+   ("Why smaller numbers mean bigger wire", "<p>The American Wire Gauge system runs backward from what most people expect: the <em>lower</em> the number, the <em>thicker</em> the wire. Thicker wire has less resistance, so it can carry more current without overheating.</p>"),
+   ("Things that change the answer", "<ul><li><strong>Aluminum wire</strong> needs a larger size than copper for the same amperage.</li><li><strong>Long runs</strong> can call for a bigger wire to limit voltage drop.</li><li><strong>Different cable types and insulation ratings</strong> use different ampacity columns.</li><li><strong>Bundling and high temperatures</strong> can require derating.</li></ul><p>When in doubt, check the code book or ask a licensed electrician.</p>"),
+  ],
+  "faq": [
+   ("Can I use 14 gauge wire on a 20 amp breaker?", "No. 14 AWG copper is generally limited to a 15 amp breaker for standard branch circuits. A 20 amp circuit typically needs 12 AWG copper."),
+   ("What size wire do I need for a 30 amp circuit?", "For copper NM-B cable, 10 AWG is the typical choice for a 30 amp circuit, such as an electric dryer."),
+   ("Why does NM-B use the 60°C column?", "The NEC limits NM cable to the 60°C ampacity values, even though its conductors are rated higher, which is why 8 AWG NM-B is commonly used at 40 amps."),
+  ],
+  "products": ["jman_hat", "sparky_hat", "elec_stickers"],
+  "pitch": "Know an apprentice who just learned this chart by heart? Our electrician gifts celebrate the trade with a sense of humor.",
+ },
+ {
+  "slug": "car-fluid-leak-color-guide",
+  "trade": "mechanics",
+  "title": "Car Fluid Leak Color Guide: What's Leaking Under Your Car?",
+  "desc": "Identify a car leak by its color: brown or black engine oil, red transmission fluid, green or orange coolant, clear brake fluid, blue washer fluid and harmless A/C water.",
+  "h1": "What's That Puddle? A Car Fluid Leak Color Guide",
+  "intro": "<p>Finding a puddle under your car is never fun, but the color tells you a lot about what's leaking and how urgent it is. Slide a piece of white cardboard under the car overnight, then match the drips to this guide.</p>",
+  "sections": [
+   ("Leak colors at a glance", """<table><thead><tr><th>Color</th><th>Likely fluid</th><th>How urgent</th></tr></thead><tbody>
+<tr><td><span class='sw' style='background:#3a2414'></span>Brown or black</td><td>Engine oil</td><td>Check the oil level soon</td></tr>
+<tr><td><span class='sw' style='background:#c8233a'></span>Red or pink</td><td>Transmission or power steering fluid</td><td>Have it checked soon</td></tr>
+<tr><td><span class='sw' style='background:#3fb34f'></span>Green, orange or yellow</td><td>Coolant / antifreeze</td><td>Check soon; toxic to pets</td></tr>
+<tr><td><span class='sw' style='background:#d9b45a'></span>Clear to amber, slick</td><td>Brake fluid</td><td>Get it checked right away</td></tr>
+<tr><td><span class='sw' style='background:#3a8de0'></span>Blue</td><td>Windshield washer fluid</td><td>Not urgent</td></tr>
+<tr><td><span class='sw' style='background:#dfe8ea'></span>Clear, like water</td><td>A/C condensation</td><td>Usually normal</td></tr>
+</tbody></table>"""),
+   ("Clues beyond color", "<ul><li><strong>Where it drips:</strong> near the front center usually points to the engine; under the middle can mean the transmission; near a wheel can point to a brake line.</li><li><strong>Smell:</strong> coolant smells sweet; gear oil has a strong sulfur smell.</li><li><strong>Feel:</strong> brake fluid feels slick and thin; oil feels heavier.</li></ul>"),
+   ("A quick safety note", "<p>Brake fluid leaks and a fast drip of any fluid are worth a mechanic's look before you drive far. Clean up coolant right away, since its sweet taste attracts pets and it's poisonous.</p>"),
+  ],
+  "faq": [
+   ("Is a clear water leak under my car normal?", "Usually yes. Clear, odorless water dripping near the front passenger side is typically condensation from the air conditioning."),
+   ("What color is transmission fluid when it leaks?", "Fresh automatic transmission fluid is usually red or pink. Older fluid can look brownish red."),
+   ("Is it safe to drive with a coolant leak?", "A small leak may be okay short term if you keep the coolant topped off, but watch the temperature gauge and get it repaired, since overheating can damage the engine."),
+  ],
+  "products": ["jomp_hoodie", "garage_tumbler", "mech_stickers"],
+  "pitch": "For the person who always knows what's leaking: our garage gifts are made for car people and weekend wrenchers.",
+ },
+ {
+  "slug": "wood-hardness-chart-janka",
+  "trade": "woodworkers",
+  "title": "Wood Hardness Chart: Janka Ratings for Pine, Cherry, Walnut, Oak, Maple and Hickory",
+  "desc": "Compare common woods with this Janka hardness chart, from soft eastern white pine to hard maple and hickory, with what each wood is best for in the shop.",
+  "h1": "Wood Hardness Chart: Janka Ratings for Common Woods",
+  "intro": "<p>The Janka hardness test measures how much force it takes to press a small steel ball halfway into a piece of wood. Higher numbers mean harder, more dent-resistant wood. Here's how common shop woods compare, and what each one is good for.</p>",
+  "sections": [
+   ("The chart", """<table><thead><tr><th>Wood</th><th>Janka (lbf)</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Eastern white pine</td><td>380</td><td>Carving, practice projects, painted pieces</td></tr>
+<tr><td>Black cherry</td><td>950</td><td>Furniture; darkens beautifully with age</td></tr>
+<tr><td>Black walnut</td><td>1,010</td><td>Fine furniture and rich dark accents</td></tr>
+<tr><td>Red oak</td><td>1,290</td><td>Cabinets and floors; takes stain well</td></tr>
+<tr><td>White oak</td><td>1,360</td><td>Outdoor furniture and barrels</td></tr>
+<tr><td>Hard maple</td><td>1,450</td><td>Cutting boards and workbenches</td></tr>
+<tr><td>Hickory</td><td>1,820</td><td>Tool handles and tough furniture</td></tr>
+</tbody></table><p class='small'>Values are typical figures. Janka numbers vary by source, growing region and the individual board.</p>"""),
+   ("How to use Janka ratings", "<ul><li><strong>Floors and tabletops</strong> benefit from harder woods that resist dents.</li><li><strong>Hand-tool work and carving</strong> are easier in softer woods.</li><li><strong>Harder isn't always better:</strong> very hard woods can be tough on tools and harder to work.</li></ul>"),
+   ("Beyond hardness", "<p>Grain, stability, cost and how a wood takes finish all matter as much as hardness. Cherry, for example, is softer than oak but prized for its color and smooth grain.</p>"),
+  ],
+  "faq": [
+   ("What is the hardest common domestic wood?", "Among common North American shop woods, hickory is one of the hardest, at roughly 1,820 lbf on the Janka scale."),
+   ("Is walnut harder than cherry?", "Slightly. Black walnut is typically rated around 1,010 lbf and black cherry around 950 lbf."),
+   ("What wood is best for a cutting board?", "Hard maple is a classic choice: it's hard, closed-grain and food safe once finished with a food-safe oil."),
+  ],
+  "products": ["apron", "clamps_tee", "joinery_tee"],
+  "pitch": "Shopping for a woodworker? These shop gifts from our Etsy store are made for people who love sawdust.",
+ },
+]
+
+CSS = """
+:root{--navy:#14253d;--cream:#f2ede3;--gold:#e8b04b;--rust:#b5652b;--ink:#1d1d1b;--muted:#5d6770}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.65 Georgia,'Times New Roman',serif;color:var(--ink);background:#fbf9f5}
+a{color:var(--rust)}img{max-width:100%;height:auto}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{background:var(--navy);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{font:700 22px/1 Impact,'Oswald','Arial Narrow',sans-serif;letter-spacing:1px;color:var(--cream);text-decoration:none}.brand span{color:var(--gold)}
+header nav a{color:var(--cream);text-decoration:none;margin-left:16px;font:600 15px/1 system-ui,sans-serif}
+header nav a.shop{background:var(--gold);color:var(--navy);padding:8px 12px;border-radius:6px}
+h1,h2,h3{font-family:Impact,'Oswald','Arial Narrow',sans-serif;font-weight:700;letter-spacing:.3px;color:var(--navy);line-height:1.15}
+h1{font-size:42px;margin:32px 0 8px}h2{font-size:28px;margin:36px 0 10px}
+.meta{color:var(--muted);font:14px system-ui,sans-serif;margin-bottom:18px}
+.code{font:600 20px/1.4 ui-monospace,Menlo,monospace;background:var(--navy);color:var(--gold);padding:14px 16px;border-radius:8px;overflow-x:auto}
+code{font:600 .9em ui-monospace,Menlo,monospace;background:#efe9dd;padding:1px 5px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px;background:#fff}
+th,td{padding:10px 12px;border-bottom:1px solid #e6dfd2;text-align:left;vertical-align:top}
+th{background:var(--cream);font-family:system-ui,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.small{font-size:14px;color:var(--muted)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:1px solid #0002}
+.faq h3{font-size:20px;margin:18px 0 4px}
+.shopbox{background:var(--cream);border-radius:12px;padding:20px;margin:40px 0}
+.shopbox h2{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0001}
+.card img{aspect-ratio:1/1;object-fit:cover}
+.card-name{font:600 16px/1.3 system-ui,sans-serif;padding:10px 12px 2px}
+.card-cta{font:600 14px system-ui,sans-serif;color:var(--rust);padding:4px 12px 12px}
+.hero{background:var(--navy);color:var(--cream);border-radius:14px;padding:28px;margin:28px 0}
+.hero h1{color:var(--cream);margin-top:0}.hero p{margin-bottom:0}
+.trade{margin:30px 0}.list{list-style:none;padding:0}.list li{margin:10px 0}
+.list a{font:600 18px/1.4 system-ui,sans-serif;text-decoration:none}.list p{margin:2px 0 0;color:var(--muted);font-size:15px}
+footer{background:var(--navy);color:var(--cream);margin-top:50px;padding:24px 0;font-size:15px}
+footer a{color:var(--gold)}footer .small{color:#c9c2b4}
+@media(max-width:600px){h1{font-size:32px}h2{font-size:24px}header nav a{margin-left:10px}}
+.toc{background:#fff;border:1px solid #e6dfd2;border-radius:10px;padding:12px 18px;margin:18px 0}.toc ul{margin:6px 0 0;padding-left:20px}
+"""
+
+FAV = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#14253d"/><path d="M12 40h40v6H12zM18 22h28v14H18z" fill="#e8b04b"/></svg>"""
+
+def write(rel, text):
+    f = OUT / rel.lstrip("/")
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+
+def build():
+    if OUT.exists():
+        import shutil; shutil.rmtree(OUT)
+    write("assets/style.css", CSS.strip())
+    write("assets/favicon.svg", FAV)
+    write(".nojekyll", "")
+    urls = [("/", TODAY), ("/guides/", TODAY), ("/about/", TODAY)]
+    for a in ARTICLES:
+        path = f"/guides/{a['slug']}/"
+        urls.append((path, TODAY))
+        trade_name = TRADES[a["trade"]][0]
+        toc = "".join(f"<li><a href='#s{i}'>{esc(h)}</a></li>" for i,(h,_) in enumerate(a["sections"]))
+        secs = "".join(f"<h2 id='s{i}'>{esc(h)}</h2>{b}" for i,(h,b) in enumerate(a["sections"]))
+        faq = "".join(f"<h3>{esc(q)}</h3><p>{esc(ans)}</p>" for q,ans in a["faq"])
+        cards = "".join(card(k) for k in a["products"])
+        body = (f"<p class='meta'><a href='/guides/'>Guides</a> &rsaquo; {esc(trade_name)} &middot; Updated {TODAY}</p>"
+                f"<h1>{esc(a['h1'])}</h1>{a['intro']}"
+                f"<nav class='toc' aria-label='Contents'><strong>In this guide</strong><ul>{toc}<li><a href='#faq'>FAQ</a></li></ul></nav>"
+                f"{secs}<section class='faq'><h2 id='faq'>Frequently asked questions</h2>{faq}</section>"
+                f"<section class='shopbox'><h2>Gifts from our shop</h2><p>{esc(a['pitch'])}</p><div class='cards'>{cards}</div></section>")
+        first_img = E + P[a["products"][0]][2]
+        jsonld = [
+          {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],
+           "datePublished":TODAY,"dateModified":TODAY,"mainEntityOfPage":BASE+path,
+           "author":{"@type":"Organization","name":"WorkbenchGoodsCo","url":SHOP},
+           "publisher":{"@type":"Organization","name":"WorkbenchGoodsCo","url":BASE}},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+            {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":ans}} for q,ans in a["faq"]]},
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+            {"@type":"ListItem","position":1,"name":"Guides","item":BASE+"/guides/"},
+            {"@type":"ListItem","position":2,"name":a["h1"],"item":BASE+path}]},
+        ]
+        write(path + "index.html", page(a["title"], a["desc"], path, body, jsonld, first_img))
+
+    # guides index grouped by trade
+    groups = ""
+    for t,(name,blurb) in TRADES.items():
+        items = "".join(f"<li><a href='/guides/{a['slug']}/'>{esc(a['h1'])}</a><p>{esc(a['desc'])}</p></li>" for a in ARTICLES if a["trade"]==t)
+        if items: groups += f"<section class='trade' id='{t}'><h2>{esc(name)}</h2><p>{esc(blurb)}</p><ul class='list'>{items}</ul></section>"
+    write("guides/index.html", page("Guides and Cheat Sheets for Pilots, Electricians, Mechanics and Woodworkers | WorkbenchGoodsCo",
+        "Free quick-reference guides for student pilots, apprentice electricians, DIY mechanics and woodworkers, from the makers of WorkbenchGoodsCo gifts.",
+        "/guides/", f"<h1>Guides and Cheat Sheets</h1><p>Free quick references for the trades and hobbies we make gifts for.</p>{groups}"))
+
+    # home
+    latest = "".join(f"<li><a href='/guides/{a['slug']}/'>{esc(a['h1'])}</a><p>{esc(TRADES[a['trade']][0])}</p></li>" for a in ARTICLES)
+    shopcards = "".join(card(k) for k in ["tail_hat","sparky_hat","jomp_hoodie","apron"])
+    home = (f"<section class='hero'><h1>Gifts and Guides for People Who Work With Their Hands</h1>"
+            f"<p>WorkbenchGoodsCo makes funny, original gifts for pilots, electricians, mechanics and woodworkers. Here you'll find free cheat sheets for the trades, plus gift ideas from our Etsy shop.</p></section>"
+            f"<h2>Latest guides</h2><ul class='list'>{latest}</ul>"
+            f"<section class='shopbox'><h2>Popular in the shop</h2><div class='cards'>{shopcards}</div>"
+            f"<p><a href='{SHOP}' rel='noopener'>See everything on Etsy &rarr;</a></p></section>")
+    write("index.html", page("WorkbenchGoodsCo | Guides and Gifts for Pilots, Electricians, Mechanics and Woodworkers",
+        "Free cheat sheets and gift ideas for pilots, electricians, mechanics and woodworkers from WorkbenchGoodsCo, an Etsy shop of funny, original trade gifts.",
+        "/", home, [{"@context":"https://schema.org","@type":"Organization","name":"WorkbenchGoodsCo","url":BASE,
+        "sameAs":[SHOP,"https://www.pinterest.com/workbenchgoods/"]}]))
+
+    # about
+    about = (f"<h1>About WorkbenchGoodsCo</h1><p>WorkbenchGoodsCo is an Etsy shop of funny, original gifts for people who work with their hands: student pilots and aircraft owners, apprentice and journeyman electricians, mechanics and car people, and woodworkers of every skill level.</p>"
+             f"<p>Many of our designs are personalized with a name, tail number, airport or shop name. Each item is made to order by our production partners in the US and shipped straight to you.</p>"
+             f"<p>This site shares the quick-reference guides we make for each trade. They're free to use, save and share.</p>"
+             f"<p><a href='{SHOP}' rel='noopener'>Visit the shop on Etsy &rarr;</a></p>")
+    write("about/index.html", page("About WorkbenchGoodsCo", "WorkbenchGoodsCo makes funny, original, often personalized gifts for pilots, electricians, mechanics and woodworkers, sold on Etsy.", "/about/", about))
+
+    write("404.html", page("Page not found | WorkbenchGoodsCo", "Page not found.", "/404.html",
+        "<h1>Page not found</h1><p>Try the <a href='/guides/'>guides</a> or <a href='/'>home page</a>.</p>"))
+
+    # sitemap, robots, llms.txt
+    sm = "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>" for u,d in urls)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    lines = ["# WorkbenchGoodsCo", "",
+      "> Funny, original and personalized gifts for pilots, electricians, mechanics and woodworkers, sold on Etsy, plus free quick-reference guides for each trade.", "",
+      f"Shop: {SHOP}", "Pinterest: https://www.pinterest.com/workbenchgoods/", "",
+      "## Shop categories",
+      f"- [Aviation gifts]({SHOP}/?section_id=61007695): personalized tail number hats, airport diagram posters, sectional chart mugs, airplane blueprint wall art, pilot hoodies and stickers",
+      f"- [Electrician gifts]({SHOP}/?section_id=61106533): journeyman hats, funny electrician shirts and trucker hats, hard hat stickers",
+      f"- [Mechanic gifts]({SHOP}/?section_id=61106537): project car hoodies and shirts, personalized garage signs and shirts, tumblers and sticker sheets",
+      f"- [Woodworking gifts]({SHOP}/?section_id=60899609): personalized shop aprons, joinery chart shirts and hoodies, woodworker hats and mugs",
+      "", "## Guides"]
+    for a in ARTICLES:
+        lines.append(f"- [{a['h1']}]({BASE}/guides/{a['slug']}/): {a['desc']}")
+    lines += ["", "## Optional", f"- [About]({BASE}/about/)"]
+    write("llms.txt", "\n".join(lines) + "\n")
+
+if __name__ == "__main__":
+    build()
+    print("built", sum(1 for _ in OUT.rglob('*') if _.is_file()), "files")
