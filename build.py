@@ -241,6 +241,7 @@ def build():
     write("assets/style.css", CSS.strip())
     write("assets/favicon.svg", FAV)
     write(".nojekyll", "")
+    write("google3f9a406cfb5fe481.html", "google-site-verification: google3f9a406cfb5fe481.html")
     urls = [("/", TODAY), ("/guides/", TODAY), ("/about/", TODAY)]
     for a in ARTICLES:
         path = f"/guides/{a['slug']}/"
