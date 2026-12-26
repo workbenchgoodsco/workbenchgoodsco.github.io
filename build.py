@@ -241,7 +241,6 @@ def build():
     write("assets/style.css", CSS.strip())
     write("assets/favicon.svg", FAV)
     write(".nojekyll", "")
-    write("google3f9a406cfb5fe481.html", "google-site-verification: google3f9a406cfb5fe481.html")
     write("googlec83941e27e14c896.html", "google-site-verification: googlec83941e27e14c896.html")
     urls = [("/", TODAY), ("/guides/", TODAY), ("/about/", TODAY)]
     for a in ARTICLES:
