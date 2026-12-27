@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Static site generator for the WorkbenchGoodsCo blog (GitHub Pages)."""
-import json, os, html, datetime, pathlib
+import json
+import os, html, datetime, pathlib
+from pathlib import Path
+from figures import FIGS
 
 BASE = os.environ.get("SITE_BASE", "https://workbenchgoodsco.github.io")
 SHOP = "https://workbenchgoodsco.etsy.com"
@@ -37,6 +40,19 @@ TRADES = {
 
 def esc(s): return html.escape(s, quote=True)
 
+HERO_ALT={
+ "how-to-read-a-metar":"A pilot reviewing a printed weather report on a kneeboard beside a small training airplane at sunrise",
+ "wire-gauge-amp-chart":"Coils of white, yellow and orange electrical cable on a wooden workbench next to wire strippers",
+ "car-fluid-leak-color-guide":"A sheet of white cardboard under the front of a car in a garage, catching colored fluid drips",
+ "wood-hardness-chart-janka":"Stacked hardwood boards of different species and colors on a woodshop lumber rack",
+ "transponder-squawk-codes":"A pilot's hand adjusting the transponder in a small airplane's avionics stack at sunset",
+ "vfr-weather-minimums":"A small white airplane flying below scattered cumulus clouds over farmland and a lake",
+ "router-bit-profiles-guide":"A row of carbide router bits on a walnut board beside an oak board with a routed edge profile",
+}
+def gcard(a):
+    return (f"<a class='gcard' href='/guides/{a['slug']}/'><img src='/assets/img/{a['slug']}-sm.webp' alt='' width='696' height='400' loading='lazy'><div class='gbody'><span class='eyebrow'>{esc(TRADES[a['trade']][0])}</span>"
+            f"<h3>{esc(a['h1'])}</h3><p>{esc(a['desc'])}</p><span class='go'>Read the guide &rarr;</span></div></a>")
+
 def card(key):
     pid, name, img, slug = P[key]
     url = f"{SHOP}/listing/{pid}/{slug}"
@@ -44,7 +60,8 @@ def card(key):
             f'<img src="{E}{img}" alt="{esc(name)}" loading="lazy" width="570" height="570">'
             f'<span class="card-name">{esc(name)}</span><span class="card-cta">See it on Etsy &rarr;</span></a>')
 
-def page(title, desc, path, body, jsonld=None, og_img=None):
+def page(title, desc, path, body, jsonld=None, og_img=None, wide=False):
+    main_cls = "wide" if wide else "wrap"
     canon = BASE + path
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j)}</script>' for j in (jsonld or []))
     og = f'<meta property="og:image" content="{og_img}">' if og_img else ""
@@ -56,17 +73,20 @@ def page(title, desc, path, body, jsonld=None, og_img=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}">{og}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 {ld}
 </head><body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/">WORKBENCH<span>GOODS</span>CO</a>
+<a class="brand" href="/">Workbench <em>Goods Co.</em></a>
 <nav><a href="/guides/">Guides</a><a href="/about/">About</a><a class="shop" href="{SHOP}" rel="noopener">Shop on Etsy</a></nav>
 </div></header>
-<main class="wrap">{body}</main>
+<main class="{main_cls}">{body}</main>
 <footer><div class="wrap">
-<p><strong>WorkbenchGoodsCo</strong> makes funny, original gifts for people who work with their hands: pilots, electricians, mechanics and woodworkers.</p>
+<a class="brand" href="/">Workbench <em>Goods Co.</em></a>
+<p>WorkbenchGoodsCo makes funny, original gifts for people who work with their hands: pilots, electricians, mechanics and woodworkers.</p>
 <p><a href="{SHOP}" rel="noopener">Visit the shop on Etsy</a> &middot; <a href="https://www.pinterest.com/workbenchgoods/" rel="noopener">Pinterest</a> &middot; <a href="/about/">About</a></p>
 <p class="small">Guides are for general reference. Always follow official sources, your manuals and local codes.</p>
 </div></footer>
@@ -278,42 +298,77 @@ ARTICLES = [
 ]
 
 CSS = """
-:root{--navy:#14253d;--cream:#f2ede3;--gold:#e8b04b;--rust:#b5652b;--ink:#1d1d1b;--muted:#5d6770}
+:root{--ink:#18212b;--paper:#f7f4ee;--card:#fffdf9;--brass:#a87b32;--brass-soft:#efe4cf;--muted:#6b6f72;--rule:#e2dccf;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:18px/1.65 Georgia,'Times New Roman',serif;color:var(--ink);background:#fbf9f5}
-a{color:var(--rust)}img{max-width:100%;height:auto}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-.top{background:var(--navy);color:var(--cream)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{font:700 22px/1 Impact,'Oswald','Arial Narrow',sans-serif;letter-spacing:1px;color:var(--cream);text-decoration:none}.brand span{color:var(--gold)}
-header nav a{color:var(--cream);text-decoration:none;margin-left:16px;font:600 15px/1 system-ui,sans-serif}
-header nav a.shop{background:var(--gold);color:var(--navy);padding:8px 12px;border-radius:6px}
-h1,h2,h3{font-family:Impact,'Oswald','Arial Narrow',sans-serif;font-weight:700;letter-spacing:.3px;color:var(--navy);line-height:1.15}
-h1{font-size:42px;margin:32px 0 8px}h2{font-size:28px;margin:36px 0 10px}
-.meta{color:var(--muted);font:14px system-ui,sans-serif;margin-bottom:18px}
-.code{font:600 20px/1.4 ui-monospace,Menlo,monospace;background:var(--navy);color:var(--gold);padding:14px 16px;border-radius:8px;overflow-x:auto}
-code{font:600 .9em ui-monospace,Menlo,monospace;background:#efe9dd;padding:1px 5px;border-radius:4px}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px;background:#fff}
-th,td{padding:10px 12px;border-bottom:1px solid #e6dfd2;text-align:left;vertical-align:top}
-th{background:var(--cream);font-family:system-ui,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
-.small{font-size:14px;color:var(--muted)}
+body{margin:0;font:400 17px/1.75 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--brass);text-underline-offset:3px}a:hover{color:var(--brass)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+main.wrap{max-width:760px;padding-bottom:72px}main.wide{max-width:none}
+.top{border-bottom:1px solid var(--rule);background:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.brand{font:600 24px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}.brand em{font-style:italic;font-weight:400;color:var(--brass)}
+header nav{display:flex;align-items:center;gap:28px}
+header nav a{color:var(--ink);text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+header nav a:hover{color:var(--brass)}
+header nav a.shop{border:1px solid var(--ink);padding:11px 18px;border-radius:999px;transition:all .2s}
+header nav a.shop:hover{background:var(--ink);color:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);letter-spacing:-.015em;line-height:1.12}
+h1{font-size:clamp(36px,5vw,54px);margin:48px 0 14px;font-weight:400}
+h2{font-size:30px;margin:52px 0 12px}h3{font-size:21px}
+.eyebrow,.meta{font:600 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.meta{margin:48px 0 0}.meta a{color:var(--brass);text-decoration:none}
+main.wrap>h1+p,.lead{font-size:20px;line-height:1.6;color:#3b4148}
+.code{font:500 18px/1.5 ui-monospace,Menlo,monospace;background:var(--ink);color:#f1dcae;padding:18px 20px;border-radius:10px;overflow-x:auto}
+code{font:500 .88em ui-monospace,Menlo,monospace;background:var(--brass-soft);padding:2px 6px;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+th,td{padding:13px 16px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:#f0ebe0;font:600 11px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
 .sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:1px solid #0002}
-.faq h3{font-size:20px;margin:18px 0 4px}
-.shopbox{background:var(--cream);border-radius:12px;padding:20px;margin:40px 0}
+.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 0;margin:32px 0}
+.toc strong{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.toc ul{margin:10px 0 0;padding:0;list-style:none;columns:2;column-gap:32px}.toc li{margin:4px 0;font-size:15px}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.faq h3{font-size:20px;margin:26px 0 6px}
+.shopbox{border-top:1px solid var(--rule);padding:40px 0 0;margin:64px 0 0}
 .shopbox h2{margin-top:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
-.card{display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px #0001}
-.card img{aspect-ratio:1/1;object-fit:cover}
-.card-name{font:600 16px/1.3 system-ui,sans-serif;padding:10px 12px 2px}
-.card-cta{font:600 14px system-ui,sans-serif;color:var(--rust);padding:4px 12px 12px}
-.hero{background:var(--navy);color:var(--cream);border-radius:14px;padding:28px;margin:28px 0}
-.hero h1{color:var(--cream);margin-top:0}.hero p{margin-bottom:0}
-.trade{margin:30px 0}.list{list-style:none;padding:0}.list li{margin:10px 0}
-.list a{font:600 18px/1.4 system-ui,sans-serif;text-decoration:none}.list p{margin:2px 0 0;color:var(--muted);font-size:15px}
-footer{background:var(--navy);color:var(--cream);margin-top:50px;padding:24px 0;font-size:15px}
-footer a{color:var(--gold)}footer .small{color:#c9c2b4}
-@media(max-width:600px){h1{font-size:32px}h2{font-size:24px}header nav a{margin-left:10px}}
-.toc{background:#fff;border:1px solid #e6dfd2;border-radius:10px;padding:12px 18px;margin:18px 0}.toc ul{margin:6px 0 0;padding-left:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;margin-top:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.card img{aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:#ece6da;transition:transform .35s ease}
+.card:hover img{transform:scale(1.02)}
+.card-name{font:500 17px/1.35 var(--serif);padding:14px 0 4px}
+.card-cta{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--rule);text-align:center}
+.hero h1{font-size:clamp(40px,6.5vw,72px);max-width:880px;margin:18px auto 22px;line-height:1.04}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero .lead{max-width:620px;margin:0 auto 34px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:16px 26px;border-radius:999px;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper)}.btn.solid:hover{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn:hover{color:var(--brass)}
+.section{padding:64px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{margin:6px 0 0}.section-head a{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--brass)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.gcard{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:30px 28px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:background .2s}
+.gcard:hover{background:#fff;border-color:var(--brass);box-shadow:0 10px 30px -18px #18212b55}.gcard h3{margin:0;font-size:23px}.gcard p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.gcard .go{margin-top:auto;padding-top:8px;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.gcard{padding:0;overflow:hidden}.gcard img{aspect-ratio:1392/800;object-fit:cover;width:100%;transition:transform .4s ease}.gcard:hover img{transform:scale(1.03)}
+.gbody{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hero-img{margin:32px calc(50% - min(48vw,520px)) 36px;}
+.hero-img img{width:100%;aspect-ratio:1392/800;object-fit:cover;border-radius:14px}
+.fig{margin:36px 0}.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;font-style:italic;font-family:var(--serif)}
+.trade{margin:56px 0}.trade>p{color:var(--muted);margin-top:0}
+.band{background:var(--ink);color:#e9e3d6;padding:64px 0}
+.band h2{color:#fff;margin-top:6px}.band .card{color:#fff}.band .card-cta{color:#e0b56a}
+footer{border-top:1px solid var(--rule);margin-top:0;padding:48px 0;font-size:14px;color:var(--muted)}
+footer .brand{font-size:20px;display:inline-block;margin-bottom:12px}
+footer a{color:var(--ink)}footer .small{color:var(--muted)}
+.list{list-style:none;padding:0}.list li{margin:12px 0}
+@media(max-width:640px){.wrap{padding:0 20px}header nav{gap:16px}header nav a{font-size:12px;letter-spacing:.08em}header nav a.shop{padding:9px 14px}
+.hero{padding:56px 0 48px}.toc ul{columns:1}h2{font-size:26px}.section{padding:48px 0}}
 """
 
 FAV = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#14253d"/><path d="M12 40h40v6H12zM18 22h28v14H18z" fill="#e8b04b"/></svg>"""
@@ -329,6 +384,9 @@ def build():
     write("assets/style.css", CSS.strip())
     write("assets/favicon.svg", FAV)
     write(".nojekyll", "")
+    import shutil as _sh
+    (OUT/"assets/img").mkdir(parents=True, exist_ok=True)
+    for _f in Path("img_src").glob("*.webp"): _sh.copy(_f, OUT/"assets/img"/_f.name)
     write("googlec83941e27e14c896.html", "google-site-verification: googlec83941e27e14c896.html")
     urls = [("/", TODAY), ("/guides/", TODAY), ("/about/", TODAY)]
     for a in ARTICLES:
@@ -340,11 +398,13 @@ def build():
         faq = "".join(f"<h3>{esc(q)}</h3><p>{esc(ans)}</p>" for q,ans in a["faq"])
         cards = "".join(card(k) for k in a["products"])
         body = (f"<p class='meta'><a href='/guides/'>Guides</a> &rsaquo; {esc(trade_name)} &middot; Updated {TODAY}</p>"
-                f"<h1>{esc(a['h1'])}</h1>{a['intro']}"
+                f"<h1>{esc(a['h1'])}</h1>"
+                f"<figure class='hero-img'><img src='/assets/img/{a['slug']}.webp' alt='{esc(HERO_ALT[a['slug']])}' width='1392' height='800' fetchpriority='high'></figure>"
+                f"{a['intro']}"
                 f"<nav class='toc' aria-label='Contents'><strong>In this guide</strong><ul>{toc}<li><a href='#faq'>FAQ</a></li></ul></nav>"
-                f"{secs}<section class='faq'><h2 id='faq'>Frequently asked questions</h2>{faq}</section>"
+                f"{FIGS[a['slug']]()}{secs}<section class='faq'><h2 id='faq'>Frequently asked questions</h2>{faq}</section>"
                 f"<section class='shopbox'><h2>Gifts from our shop</h2><p>{esc(a['pitch'])}</p><div class='cards'>{cards}</div></section>")
-        first_img = E + P[a["products"][0]][2]
+        first_img = f"{BASE}/assets/img/{a['slug']}.webp"
         jsonld = [
           {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],
            "datePublished":TODAY,"dateModified":TODAY,"mainEntityOfPage":BASE+path,
@@ -361,23 +421,24 @@ def build():
     # guides index grouped by trade
     groups = ""
     for t,(name,blurb) in TRADES.items():
-        items = "".join(f"<li><a href='/guides/{a['slug']}/'>{esc(a['h1'])}</a><p>{esc(a['desc'])}</p></li>" for a in ARTICLES if a["trade"]==t)
-        if items: groups += f"<section class='trade' id='{t}'><h2>{esc(name)}</h2><p>{esc(blurb)}</p><ul class='list'>{items}</ul></section>"
+        items = "".join(gcard(a) for a in ARTICLES if a["trade"]==t)
+        if items: groups += f"<section class='trade' id='{t}'><p class='eyebrow'>{esc(name)}</p><h2 style='margin-top:4px'>{esc(name)}</h2><p>{esc(blurb)}</p><div class='gcards'>{items}</div></section>"
     write("guides/index.html", page("Guides and Cheat Sheets for Pilots, Electricians, Mechanics and Woodworkers | WorkbenchGoodsCo",
         "Free quick-reference guides for student pilots, apprentice electricians, DIY mechanics and woodworkers, from the makers of WorkbenchGoodsCo gifts.",
-        "/guides/", f"<h1>Guides and Cheat Sheets</h1><p>Free quick references for the trades and hobbies we make gifts for.</p>{groups}"))
+        "/guides/", f"<div class='wrap'><p class='meta'>The Library</p><h1>Guides and Cheat Sheets</h1><p class='lead'>Free quick references for the trades and hobbies we make gifts for.</p>{groups}</div>", wide=True))
 
     # home
-    latest = "".join(f"<li><a href='/guides/{a['slug']}/'>{esc(a['h1'])}</a><p>{esc(TRADES[a['trade']][0])}</p></li>" for a in ARTICLES)
+    latest = "".join(gcard(a) for a in ARTICLES[::-1][:6])
     shopcards = "".join(card(k) for k in ["tail_hat","sparky_hat","jomp_hoodie","apron"])
-    home = (f"<section class='hero'><h1>Gifts and Guides for People Who Work With Their Hands</h1>"
-            f"<p>WorkbenchGoodsCo makes funny, original gifts for pilots, electricians, mechanics and woodworkers. Here you'll find free cheat sheets for the trades, plus gift ideas from our Etsy shop.</p></section>"
-            f"<h2>Latest guides</h2><ul class='list'>{latest}</ul>"
-            f"<section class='shopbox'><h2>Popular in the shop</h2><div class='cards'>{shopcards}</div>"
-            f"<p><a href='{SHOP}' rel='noopener'>See everything on Etsy &rarr;</a></p></section>")
+    home = (f"<section class='hero'><div class='wrap'><p class='eyebrow'>Field guides &amp; gifts for the trades</p>"
+            f"<h1>For people who work <em>with their hands</em></h1>"
+            f"<p class='lead'>Free cheat sheets for pilots, electricians, mechanics and woodworkers, plus original gifts from our Etsy shop.</p>"
+            f"<div class='btns'><a class='btn solid' href='/guides/'>Browse the guides</a><a class='btn' href='{SHOP}' rel='noopener'>Shop on Etsy</a></div></div></section>"
+            f"<section class='section'><div class='wrap'><div class='section-head'><div><p class='eyebrow'>The Library</p><h2>Latest guides</h2></div><a href='/guides/'>All guides &rarr;</a></div><div class='gcards'>{latest}</div></div></section>"
+            f"<section class='band'><div class='wrap'><div class='section-head'><div><p class='eyebrow' style='color:#e0b56a'>From the shop</p><h2>Popular gifts</h2></div><a href='{SHOP}' rel='noopener' style='color:#e0b56a'>See everything on Etsy &rarr;</a></div><div class='cards'>{shopcards}</div></div></section>")
     write("index.html", page("WorkbenchGoodsCo | Guides and Gifts for Pilots, Electricians, Mechanics and Woodworkers",
         "Free cheat sheets and gift ideas for pilots, electricians, mechanics and woodworkers from WorkbenchGoodsCo, an Etsy shop of funny, original trade gifts.",
-        "/", home, [{"@context":"https://schema.org","@type":"Organization","name":"WorkbenchGoodsCo","url":BASE,
+        "/", home, wide=True, jsonld=[{"@context":"https://schema.org","@type":"Organization","name":"WorkbenchGoodsCo","url":BASE,
         "sameAs":[SHOP,"https://www.pinterest.com/workbenchgoods/"]}]))
 
     # about
