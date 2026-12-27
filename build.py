@@ -22,6 +22,9 @@ P = {  # product cards: id -> (name, image path, slug)
  "mech_stickers": (4615013633, "Funny Mechanic Sticker Sheet", "ea4e66/8887237911/il_570xN.8887237911_saak.jpg", "mechanic-sticker-sheet-funny-garage"),
  "apron": (4597585091, "Personalized Shop Apron", "ae1069/8955856216/il_570xN.8955856216_hq32.jpg", "personalized-workshop-apron-custom-name"),
  "clamps_tee": (4596962620, "I Have Enough Clamps Tee", "831a53/8690995918/il_570xN.8690995918_oobc.jpg", "funny-woodworking-shirt-i-have-enough"),
+ "aviator_hoodie": (4602541455, "Vintage Airplane Aviator Hoodie", "2a39d0/8940398075/il_570xN.8940398075_1c96.jpg", "aviator-hoodie-vintage-airplane-compass"),
+ "mt_hoodie": (4598795026, "Measure Twice Cut Once Hoodie", "462f35/8927335465/il_570xN.8927335465_buj5.jpg", "measure-twice-cut-once-swear-three-times"),
+ "mbh_apron": (4597109816, "Made By Hand Embroidered Apron", "49776d/8739265949/il_570xN.8739265949_8g1t.jpg", "made-by-hand-apron-embroidered"),
  "joinery_tee": (4592157587, "Joinery Chart Woodworker Tee", "d6cfe9/8673041854/il_570xN.8673041854_338n.jpg", "woodworker-shirt-in-dark-colors-joinery"),
 }
 
@@ -186,6 +189,91 @@ ARTICLES = [
   ],
   "products": ["apron", "clamps_tee", "joinery_tee"],
   "pitch": "Shopping for a woodworker? These shop gifts from our Etsy store are made for people who love sawdust.",
+ },
+ {
+  "slug": "transponder-squawk-codes",
+  "trade": "pilots",
+  "title": "Transponder Squawk Codes Every Pilot Should Know: 1200, 7500, 7600, 7700",
+  "desc": "The transponder squawk codes every student pilot should memorize: 1200 for VFR, 7500 hijacking, 7600 lost communications and 7700 emergency, plus a memory aid and tips.",
+  "h1": "Transponder Squawk Codes Every Pilot Should Know",
+  "intro": "<p>Your transponder tells air traffic control who you are and, in most cases, how high you are. Most of the time you'll squawk whatever code ATC assigns, but a few special codes are worth knowing cold before your first solo. Here they are, with a memory aid and a few tips.</p>",
+  "sections": [
+   ("The codes to memorize", """<table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>1200</code></td><td><strong>VFR.</strong> The standard code for VFR flight in the US when you're not talking to ATC.</td></tr>
+<tr><td><code>7500</code></td><td><strong>Hijacking.</strong> Unlawful interference.</td></tr>
+<tr><td><code>7600</code></td><td><strong>Lost communications.</strong> Your radio isn't working.</td></tr>
+<tr><td><code>7700</code></td><td><strong>Emergency.</strong> Any situation that needs priority handling.</td></tr>
+<tr><td><em>Assigned code</em></td><td><strong>Discrete code.</strong> When ATC gives you a code, squawk exactly that.</td></tr>
+</tbody></table>"""),
+   ("A memory aid that sticks", "<p>Flight instructors have passed this one around for decades:</p><ul><li><strong>75:</strong> taken alive (hijack)</li><li><strong>76:</strong> radio needs a fix (lost comms)</li><li><strong>77:</strong> going to heaven (emergency)</li></ul><p>It's a little dark, but it works.</p>"),
+   ("Transponder tips", "<ul><li><strong>Use ALT (Mode C) in flight</strong> so ATC sees your altitude as well as your position.</li><li><strong>Change codes carefully.</strong> The FAA's Aeronautical Information Manual advises avoiding passing through 7500, 7600 and 7700 when switching codes, since even a moment on one can trigger an alert.</li><li><strong>\"Squawk VFR\"</strong> means set 1200.</li><li><strong>\"Ident\"</strong> means press the IDENT button once so your target highlights on the controller's screen.</li></ul>"),
+  ],
+  "faq": [
+   ("What does squawk 1200 mean?", "1200 is the standard transponder code for VFR flight in the United States when you aren't receiving ATC services. Other countries use different VFR codes, such as 7000 in much of Europe."),
+   ("What should I squawk if my radio fails?", "Squawk 7600, the lost communications code, and follow the lost-comms procedures in the regulations and the AIM."),
+   ("What is the difference between 7500 and 7700?", "7500 signals a hijacking or unlawful interference, while 7700 is the general emergency code for any situation that needs priority handling."),
+  ],
+  "products": ["aviator_hoodie", "pilot_stickers", "tail_hat"],
+  "pitch": "Memorized your squawk codes? Celebrate the milestone with a pilot gift from our shop.",
+ },
+ {
+  "slug": "vfr-weather-minimums",
+  "trade": "pilots",
+  "title": "VFR Weather Minimums Chart: Visibility and Cloud Clearance by Airspace Class",
+  "desc": "A simple VFR weather minimums chart from 14 CFR 91.155: flight visibility and cloud clearance for Class B, C, D, E and G airspace, plus the 3-152 memory aid.",
+  "h1": "VFR Weather Minimums, Made Simple",
+  "intro": "<p>VFR weather minimums are one of the most tested topics on the private pilot written and checkride, and one of the easiest to mix up. This guide lays out the basic visibility and cloud clearance requirements from 14 CFR 91.155 by airspace class, with a memory aid that covers most of them.</p>",
+  "sections": [
+   ("The chart", """<table><thead><tr><th>Airspace</th><th>Flight visibility</th><th>Cloud clearance</th></tr></thead><tbody>
+<tr><td>Class B</td><td>3 SM</td><td>Clear of clouds</td></tr>
+<tr><td>Class C</td><td>3 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class D</td><td>3 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class E below 10,000 ft MSL</td><td>3 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class E at or above 10,000 ft MSL</td><td>5 SM</td><td>1,000 ft below, 1,000 ft above, 1 SM horizontal</td></tr>
+<tr><td>Class G, 1,200 ft AGL or less, day</td><td>1 SM</td><td>Clear of clouds</td></tr>
+<tr><td>Class G, 1,200 ft AGL or less, night</td><td>3 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class G, above 1,200 ft AGL and below 10,000 ft MSL, day</td><td>1 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class G, above 1,200 ft AGL and below 10,000 ft MSL, night</td><td>3 SM</td><td>500 ft below, 1,000 ft above, 2,000 ft horizontal</td></tr>
+<tr><td>Class G, above 1,200 ft AGL and at or above 10,000 ft MSL</td><td>5 SM</td><td>1,000 ft below, 1,000 ft above, 1 SM horizontal</td></tr>
+</tbody></table><p class='small'>Summary of 14 CFR 91.155. There are exceptions, such as operating in a traffic pattern in Class G at night, and special VFR. Always check the current regulation.</p>"""),
+   ("The 3-152 memory aid", "<p>For Class C, D and E below 10,000 feet, remember <strong>3-152</strong>: <strong>3</strong> statute miles of visibility, <strong>1,000</strong> feet above, <strong>500</strong> feet below and <strong>2,000</strong> feet horizontal from clouds. Class B is simpler: 3 miles and clear of clouds.</p>"),
+   ("Don't forget the ceiling rule", "<p>Separately, 91.155 also says you generally can't operate VFR beneath the ceiling within the surface area of Class B, C, D or E airspace designated for an airport when the ceiling is less than 1,000 feet, or take off, land or enter the traffic pattern there when ground visibility is less than 3 statute miles, unless you have a special VFR clearance.</p>"),
+  ],
+  "faq": [
+   ("What are the VFR minimums for Class D airspace?", "3 statute miles of flight visibility, and staying 500 feet below, 1,000 feet above and 2,000 feet horizontally from clouds."),
+   ("Why is Class B only clear of clouds?", "In Class B, ATC separates all aircraft, including VFR traffic, so the cloud clearance requirement is simply clear of clouds with 3 statute miles of visibility."),
+   ("What changes above 10,000 feet MSL?", "In Class E and higher Class G, the requirement increases to 5 statute miles of visibility and 1,000 feet below, 1,000 feet above and 1 statute mile horizontal from clouds."),
+  ],
+  "products": ["pic_hoodie", "sectional_mug", "airport_poster"],
+  "pitch": "Studying for the written? These pilot gifts from our shop make great rewards once the checkride is behind you.",
+ },
+ {
+  "slug": "router-bit-profiles-guide",
+  "trade": "woodworkers",
+  "title": "Router Bit Profiles Guide for Beginners: Roundover, Chamfer, Cove, Ogee and More",
+  "desc": "A beginner's guide to common router bit profiles: straight, rabbet, roundover, chamfer, cove, ogee and flush trim, what each one is for, plus feed direction and safety tips.",
+  "h1": "Router Bit Profiles: A Beginner's Guide",
+  "intro": "<p>A router can cut grooves, shape edges and trim parts to match a template, but only if you grab the right bit. Here are the most common router bit profiles, what each one does, and a few tips that make routing safer and cleaner.</p>",
+  "sections": [
+   ("Common profiles", """<table><thead><tr><th>Bit</th><th>What it does</th><th>Good for</th></tr></thead><tbody>
+<tr><td><strong>Straight</strong></td><td>Cuts flat-bottomed grooves</td><td>Dados, grooves, mortises</td></tr>
+<tr><td><strong>Rabbet</strong></td><td>Cuts a step along an edge</td><td>Cabinet backs, joinery</td></tr>
+<tr><td><strong>Roundover</strong></td><td>Rounds a sharp edge</td><td>Tabletops, shelves, kids' furniture</td></tr>
+<tr><td><strong>Chamfer</strong></td><td>Cuts a flat bevel, often 45&deg;</td><td>Crisp, simple edge details</td></tr>
+<tr><td><strong>Cove</strong></td><td>Cuts a concave curve</td><td>Decorative edges and trim</td></tr>
+<tr><td><strong>Ogee</strong></td><td>Cuts a classic S-shaped curve</td><td>Traditional tabletops and molding</td></tr>
+<tr><td><strong>Flush trim</strong></td><td>Trims an edge to match a template or face</td><td>Template work, laminate, edge banding</td></tr>
+</tbody></table>"""),
+   ("Bearings, shanks and carbide", "<ul><li><strong>Bearing-guided bits</strong> ride along the edge of your workpiece or template, so they're the easiest to use freehand.</li><li><strong>1/2-inch shanks</strong> are stiffer and vibrate less than 1/4-inch shanks. Use them for larger bits when your router accepts them.</li><li><strong>Carbide-tipped bits</strong> stay sharp much longer than steel in hardwoods and plywood.</li></ul>"),
+   ("Feed direction and safety", "<ul><li><strong>Handheld router:</strong> move counterclockwise around the outside edges of a workpiece, so the bit pulls against your push rather than running away.</li><li><strong>Router table:</strong> feed the work from right to left, against the bit's rotation.</li><li><strong>Take light passes.</strong> Several shallow cuts are cleaner and safer than one deep one.</li><li><strong>Wear eye and hearing protection,</strong> and unplug the router before changing bits.</li></ul>"),
+  ],
+  "faq": [
+   ("What router bit should a beginner buy first?", "A roundover bit and a straight bit cover a lot of beginner projects. A flush trim bit is next if you plan to use templates."),
+   ("What is the difference between a cove and a roundover bit?", "A roundover bit rounds over an edge into a convex curve, while a cove bit cuts a concave, scooped curve into the edge."),
+   ("Which way do you move a router?", "With a handheld router, move counterclockwise around outside edges. On a router table, feed the work from right to left."),
+  ],
+  "products": ["mbh_apron", "mt_hoodie", "apron"],
+  "pitch": "Shopping for someone who loves the shop? These woodworking gifts from our Etsy store are made for people who love sawdust.",
  },
 ]
 

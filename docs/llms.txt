@@ -16,6 +16,9 @@ Pinterest: https://www.pinterest.com/workbenchgoods/
 - [Wire Gauge Amp Chart for Common Home Circuits](https://workbenchgoodsco.github.io/guides/wire-gauge-amp-chart/): A simple wire gauge amp chart for copper NM-B cable: 14 AWG for 15 amps, 12 AWG for 20 amps, 10 AWG for 30 amps and more, with common uses for each size.
 - [What's That Puddle? A Car Fluid Leak Color Guide](https://workbenchgoodsco.github.io/guides/car-fluid-leak-color-guide/): Identify a car leak by its color: brown or black engine oil, red transmission fluid, green or orange coolant, clear brake fluid, blue washer fluid and harmless A/C water.
 - [Wood Hardness Chart: Janka Ratings for Common Woods](https://workbenchgoodsco.github.io/guides/wood-hardness-chart-janka/): Compare common woods with this Janka hardness chart, from soft eastern white pine to hard maple and hickory, with what each wood is best for in the shop.
+- [Transponder Squawk Codes Every Pilot Should Know](https://workbenchgoodsco.github.io/guides/transponder-squawk-codes/): The transponder squawk codes every student pilot should memorize: 1200 for VFR, 7500 hijacking, 7600 lost communications and 7700 emergency, plus a memory aid and tips.
+- [VFR Weather Minimums, Made Simple](https://workbenchgoodsco.github.io/guides/vfr-weather-minimums/): A simple VFR weather minimums chart from 14 CFR 91.155: flight visibility and cloud clearance for Class B, C, D, E and G airspace, plus the 3-152 memory aid.
+- [Router Bit Profiles: A Beginner's Guide](https://workbenchgoodsco.github.io/guides/router-bit-profiles-guide/): A beginner's guide to common router bit profiles: straight, rabbet, roundover, chamfer, cove, ogee and flush trim, what each one is for, plus feed direction and safety tips.
 
 ## Optional
 - [About](https://workbenchgoodsco.github.io/about/)
