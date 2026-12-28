@@ -80,12 +80,12 @@ def page(title, desc, path, body, jsonld=None, og_img=None, wide=False):
 {ld}
 </head><body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="52" height="52"><span>Workbench <em>Goods Co.</em></span></a>
+<a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="84" height="84"><span>Workbench <em>Goods Co.</em></span></a>
 <nav><a href="/guides/">Guides</a><a href="/about/">About</a><a class="shop" href="{SHOP}" rel="noopener">Shop on Etsy</a></nav>
 </div></header>
 <main class="{main_cls}">{body}</main>
 <footer><div class="wrap">
-<a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="44" height="44"><span>Workbench <em>Goods Co.</em></span></a>
+<a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="64" height="64"><span>Workbench <em>Goods Co.</em></span></a>
 <p>WorkbenchGoodsCo makes funny, original gifts for people who work with their hands: pilots, electricians, mechanics and woodworkers.</p>
 <p><a href="{SHOP}" rel="noopener">Visit the shop on Etsy</a> &middot; <a href="https://www.pinterest.com/workbenchgoods/" rel="noopener">Pinterest</a> &middot; <a href="/about/">About</a></p>
 <p class="small">Guides are for general reference. Always follow official sources, your manuals and local codes.</p>
@@ -306,8 +306,8 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 main.wrap{max-width:760px;padding-bottom:72px}main.wide{max-width:none}
 .top{border-bottom:1px solid var(--rule);background:var(--paper)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
-.brand{display:inline-flex;align-items:center;gap:14px;font:600 24px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}.brand em{font-style:italic;font-weight:400;color:var(--brass)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.brand{display:inline-flex;align-items:center;gap:16px;font:600 26px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}.brand em{font-style:italic;font-weight:400;color:var(--brass)}
 header nav{display:flex;align-items:center;gap:28px}
 header nav a{color:var(--ink);text-decoration:none;font:500 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 header nav a:hover{color:var(--brass)}
@@ -367,7 +367,7 @@ footer{border-top:1px solid var(--rule);margin-top:0;padding:48px 0;font-size:14
 footer .brand{font-size:20px;margin-bottom:12px}.brand img{display:block;flex:none}
 footer a{color:var(--ink)}footer .small{color:var(--muted)}
 .list{list-style:none;padding:0}.list li{margin:12px 0}
-@media(max-width:640px){.wrap{padding:0 20px}header nav{gap:16px}header nav a{font-size:12px;letter-spacing:.08em}header nav a.shop{padding:9px 14px}.brand{font-size:21px;gap:10px}.brand img{width:42px;height:42px}
+@media(max-width:640px){.wrap{padding:0 20px}header nav{gap:16px}header nav a{font-size:12px;letter-spacing:.08em}header nav a.shop{padding:9px 14px}.brand{font-size:21px;gap:12px}.brand img{width:64px;height:64px}
 .hero{padding:56px 0 48px}.toc ul{columns:1}h2{font-size:26px}.section{padding:48px 0}}
 """
 
