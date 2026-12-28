@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="WorkbenchGoodsCo badge logo">
+<defs>
+<path id="top" d="M30 100 A70 70 0 0 1 170 100"/>
+<path id="bot" d="M36 100 A64 64 0 0 0 164 100"/>
+</defs>
+<circle cx="100" cy="100" r="100" fill="#1f3550"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="#f3ecdf" stroke-width="3"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#f3ecdf" stroke-width="1.2"/>
+<circle cx="100" cy="100" r="47" fill="none" stroke="#f3ecdf" stroke-width="1.2"/>
+<text font-family="Georgia,serif" font-weight="700" font-size="21" letter-spacing="3.5" fill="#f3ecdf" text-anchor="middle"><textPath href="#top" startOffset="50%">WORKBENCH</textPath></text>
+<text font-family="Georgia,serif" font-weight="700" font-size="13" letter-spacing="5" fill="#f3ecdf" text-anchor="middle" dominant-baseline="hanging"><textPath href="#bot" startOffset="50%">GOODS · CO.</textPath></text>
+<circle cx="24" cy="100" r="2.6" fill="#f3ecdf"/><circle cx="176" cy="100" r="2.6" fill="#f3ecdf"/>
+<g fill="#f3ecdf">
+<rect x="70" y="91" width="60" height="7" rx="1"/>
+<path d="M76 98 h5 l-4 22 h-4z M119 98 h5 l3 22 h-4z"/>
+<rect x="78" y="111" width="44" height="2.5"/>
+<rect x="73" y="82" width="3" height="9"/><rect x="80" y="84" width="3" height="7"/><rect x="73" y="84" width="12" height="2.2"/>
+<rect x="108" y="81" width="16" height="10" rx="1.5"/>
+</g>
+<text x="100" y="131" font-family="Inter,Arial,sans-serif" font-size="6.5" font-weight="600" letter-spacing="2" fill="#f3ecdf" text-anchor="middle">EST. 2026</text>
+</svg>
