@@ -105,5 +105,18 @@ def router():
     svg=f"<svg viewBox='0 0 740 200' role='img' aria-label='Edge profiles cut by router bits: roundover, chamfer, cove, ogee and rabbet'><rect width='740' height='200' rx='12' fill='{CARD}' stroke='{RULE}'/><text x='24' y='24' style='{F};font-size:11px;font-weight:600;letter-spacing:.16em' fill='{MUTED}'>EDGE PROFILES, END VIEW</text>{''.join(out)}</svg>"
     return wrap(svg,"What each bit leaves on the edge of a board, seen from the end.")
 
+def fini():
+    steps=[("Pick the trip","Often a favorite route"),("Family on board","Seats for loved ones"),("Final landing","Applause in the cabin"),("Water salute","Two fire trucks, one arch"),("Gate party","Signs, cake, photos")]
+    out=[]
+    for i,(h,s) in enumerate(steps):
+        x=40+i*140
+        out.append(f"<circle cx='{x+30}' cy='70' r='16' fill='{INK if i!=3 else BRASS}'/><text x='{x+30}' y='76' text-anchor='middle' style='{F};font-weight:600;font-size:14px' fill='#fff'>{i+1}</text>"
+                   f"<text x='{x+30}' y='118' text-anchor='middle' style='{S};font-size:17px' fill='{INK}'>{h}</text>"
+                   f"<text x='{x+30}' y='140' text-anchor='middle' style='{F};font-size:12px' fill='{MUTED}'>{s}</text>")
+    line=f"<line x1='70' y1='70' x2='630' y2='70' stroke='{RULE}' stroke-width='3'/>"
+    arch=f"<path d='M 532 52 Q 570 6 608 52' fill='none' stroke='#7fb3d5' stroke-width='3' stroke-dasharray='2 5' stroke-linecap='round'/>"
+    svg=f"<svg viewBox='0 0 740 170' role='img' aria-label='A fini flight in five steps: pick the trip, family on board, final landing, water salute, gate party'><rect width='740' height='170' rx='12' fill='{CARD}' stroke='{RULE}'/><text x='24' y='26' style='{F};font-size:11px;font-weight:600;letter-spacing:.16em' fill='{MUTED}'>A TYPICAL FINI FLIGHT</text>{line}{arch}{''.join(out)}</svg>"
+    return wrap(svg,"Every airline and airport does it a little differently, but most fini flights follow this arc.")
+
 FIGS={"how-to-read-a-metar":metar,"wire-gauge-amp-chart":wire,"car-fluid-leak-color-guide":leak,"wood-hardness-chart-janka":janka,
-      "transponder-squawk-codes":squawk,"vfr-weather-minimums":vfr,"router-bit-profiles-guide":router}
+      "transponder-squawk-codes":squawk,"vfr-weather-minimums":vfr,"router-bit-profiles-guide":router,"pilot-fini-flight-tradition":fini}

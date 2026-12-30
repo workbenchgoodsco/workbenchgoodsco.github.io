@@ -18,6 +18,7 @@ Pinterest: https://www.pinterest.com/workbenchgoods/
 - [Wood Hardness Chart: Janka Ratings for Common Woods](https://workbenchgoodsco.github.io/guides/wood-hardness-chart-janka/): Compare common woods with this Janka hardness chart, from soft eastern white pine to hard maple and hickory, with what each wood is best for in the shop.
 - [Transponder Squawk Codes Every Pilot Should Know](https://workbenchgoodsco.github.io/guides/transponder-squawk-codes/): The transponder squawk codes every student pilot should memorize: 1200 for VFR, 7500 hijacking, 7600 lost communications and 7700 emergency, plus a memory aid and tips.
 - [VFR Weather Minimums, Made Simple](https://workbenchgoodsco.github.io/guides/vfr-weather-minimums/): A simple VFR weather minimums chart from 14 CFR 91.155: flight visibility and cloud clearance for Class B, C, D, E and G airspace, plus the 3-152 memory aid.
+- [The Fini Flight: How Pilots Celebrate Their Final Flight](https://workbenchgoodsco.github.io/guides/pilot-fini-flight-tradition/): What a fini flight is, where the tradition comes from, what happens on a retiring airline captain's final flight (water salute, family on board, gate party) and how to celebrate one.
 - [Router Bit Profiles: A Beginner's Guide](https://workbenchgoodsco.github.io/guides/router-bit-profiles-guide/): A beginner's guide to common router bit profiles: straight, rabbet, roundover, chamfer, cove, ogee and flush trim, what each one is for, plus feed direction and safety tips.
 
 ## Optional

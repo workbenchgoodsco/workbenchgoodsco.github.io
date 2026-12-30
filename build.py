@@ -9,6 +9,7 @@ BASE = os.environ.get("SITE_BASE", "https://workbenchgoodsco.github.io")
 SHOP = "https://workbenchgoodsco.etsy.com"
 OUT = pathlib.Path(__file__).parent / "docs"
 TODAY = "2026-12-26"
+SITE_UPDATED = "2026-12-30"
 E = "https://i.etsystatic.com/68510760/r/il/"
 
 P = {  # product cards: id -> (name, image path, slug)
@@ -28,6 +29,9 @@ P = {  # product cards: id -> (name, image path, slug)
  "aviator_hoodie": (4602541455, "Vintage Airplane Aviator Hoodie", "2a39d0/8940398075/il_570xN.8940398075_1c96.jpg", "aviator-hoodie-vintage-airplane-compass"),
  "mt_hoodie": (4598795026, "Measure Twice Cut Once Hoodie", "462f35/8927335465/il_570xN.8927335465_buj5.jpg", "measure-twice-cut-once-swear-three-times"),
  "mbh_apron": (4597109816, "Made By Hand Embroidered Apron", "49776d/8739265949/il_570xN.8739265949_8g1t.jpg", "made-by-hand-apron-embroidered"),
+ "pilot_retire_canvas": (4650623030, "Personalized Pilot Retirement Canvas", "99bb51/9170126251/il_570xN.9170126251_sufa.jpg", "personalized-pilot-retirement-gift-pilot"),
+ "atc_canvas": (4612961086, "Cleared to Land ATC Retirement Canvas", "bda690/8940621021/il_570xN.8940621021_5791.jpg", "personalized-air-traffic-controller"),
+ "blueprint_canvas": (4601800428, "Personalized Airplane Blueprint Canvas", "2a5a8b/8881609021/il_570xN.8881609021_ciov.jpg", "personalized-airplane-blueprint-canvas"),
  "joinery_tee": (4592157587, "Joinery Chart Woodworker Tee", "d6cfe9/8673041854/il_570xN.8673041854_338n.jpg", "woodworker-shirt-in-dark-colors-joinery"),
 }
 
@@ -47,6 +51,7 @@ HERO_ALT={
  "wood-hardness-chart-janka":"Stacked hardwood boards of different species and colors on a woodshop lumber rack",
  "transponder-squawk-codes":"A pilot's hand adjusting the transponder in a small airplane's avionics stack at sunset",
  "vfr-weather-minimums":"A small white airplane flying below scattered cumulus clouds over farmland and a lake",
+ "pilot-fini-flight-tradition":"A white airliner taxiing under an arch of water sprayed by two airport fire trucks at sunset, with the control tower in the distance",
  "router-bit-profiles-guide":"A row of carbide router bits on a walnut board beside an oak board with a routed edge profile",
 }
 def gcard(a):
@@ -268,6 +273,35 @@ ARTICLES = [
   "pitch": "Studying for the written? These pilot gifts from our shop make great rewards once the checkride is behind you.",
  },
  {
+  "slug": "pilot-fini-flight-tradition",
+  "trade": "pilots",
+  "date": "2026-12-30",
+  "title": "What Is a Fini Flight? The Pilot Retirement Tradition Explained",
+  "desc": "What a fini flight is, where the tradition comes from, what happens on a retiring airline captain's final flight (water salute, family on board, gate party) and how to celebrate one.",
+  "h1": "The Fini Flight: How Pilots Celebrate Their Final Flight",
+  "intro": "<p>After decades in the cockpit, most pilots don't just clock out. Their last trip gets a name, a crowd at the gate and, at many airports, an arch of water from the airport fire trucks. This is the <em>fini flight</em>, one of aviation's best-loved traditions. Here's where it comes from, what usually happens, and how family, crew and friends can help make the day count.</p>",
+  "sections": [
+   ("What \"fini flight\" means", "<p><strong>Fini</strong> (pronounced <em>FEE-nee</em>, from the French word for \"finished\") is a pilot's last flight before leaving a squadron, an airplane or flying altogether. The term comes from the military, where U.S. Air Force units describe it as a pilot's final flight with a unit or before retirement, and it's widely believed to date back to the Army Air Forces of World War II. Airline pilots have carried the name into civilian flying, where it usually means a captain's very last trip before retirement.</p>"),
+   ("What happens on the day", """<table><thead><tr><th>Moment</th><th>What usually happens</th></tr></thead><tbody>
+<tr><td><strong>Picking the trip</strong></td><td>Some airlines let a retiring captain choose the route for their final trip, often a favorite destination or a flight home to the base where they started.</td></tr>
+<tr><td><strong>Family on board</strong></td><td>Spouses, kids and grandkids often fly along. Some airlines give family members confirmed seats on the final flight.</td></tr>
+<tr><td><strong>The announcement</strong></td><td>The captain or crew tells passengers it's a final flight, which usually earns applause in the cabin.</td></tr>
+<tr><td><strong>The water salute</strong></td><td>After landing, airport fire and rescue trucks spray two arcs of water over the airplane as it taxis in. Military units do the same, and the pilot may also get hosed down or splashed with champagne on the ramp.</td></tr>
+<tr><td><strong>The gate party</strong></td><td>Coworkers, family and friends gather at the gate with signs, cake and photos.</td></tr>
+</tbody></table><p class='small'>Every airline, base and airport does things a little differently. A water salute depends on the local fire department, and some airports limit them, for example to save water.</p>"""),
+   ("Why airline pilots retire at 65", "<p>Under U.S. law, pilots flying for airlines under 14 CFR Part 121 can't serve past age 65. The Fair Treatment for Experienced Pilots Act raised the limit from 60 to 65 in December 2007, and Congress kept it at 65 in the 2024 FAA reauthorization. Because the date is set years ahead, families and crews can plan a fini flight well in advance. Military pilots, corporate pilots and flight instructors retire on their own timelines, but often celebrate the same way.</p>"),
+   ("How to celebrate a retiring pilot", "<ul><li><strong>Ask about the airline's policy early.</strong> Find out whether family can ride along and whether the airline or crew will request a water salute at the destination airport.</li><li><strong>Plan the gate welcome.</strong> Signs, a small cake and a group photo with the airplane behind the pilot are classics.</li><li><strong>Capture the salute.</strong> Someone on the ground can film the water arch while family on board films from the windows.</li><li><strong>Keep the logbook story.</strong> First solo, first job, first time in the left seat, final flight: those dates make a meaningful keepsake.</li><li><strong>Give a gift that marks the whole career,</strong> not just the last day. A framed piece with milestone years hangs in the study long after the cake is gone.</li></ul>"),
+  ],
+  "faq": [
+   ("What does fini flight mean?", "A fini flight is a pilot's final flight with a unit, an aircraft or before retirement. Fini comes from the French word for finished, and the term comes from military aviation."),
+   ("Why do airport fire trucks spray water on planes?", "The water salute, an arch of water from two fire trucks, is a sign of respect. It marks occasions like a pilot's retirement, an air traffic controller's retirement, or the first or last flight of an airline or aircraft type at an airport."),
+   ("Can family fly on a pilot's final flight?", "Often, yes. Policies vary by airline, but many retiring captains bring family along, and some airlines offer them confirmed seats. Check with the airline ahead of time."),
+   ("What age do airline pilots have to retire?", "In the United States, pilots flying for airlines under Part 121 must stop at age 65 under the Fair Treatment for Experienced Pilots Act of 2007."),
+  ],
+  "products": ["pilot_retire_canvas", "atc_canvas", "blueprint_canvas"],
+  "pitch": "Planning a fini flight celebration? These personalized retirement gifts from our shop mark a whole career in aviation, from first solo to final flight.",
+ },
+ {
   "slug": "router-bit-profiles-guide",
   "trade": "woodworkers",
   "title": "Router Bit Profiles Guide for Beginners: Roundover, Chamfer, Cove, Ogee and More",
@@ -388,16 +422,17 @@ def build():
     (OUT/"assets/img").mkdir(parents=True, exist_ok=True)
     for _f in list(Path("img_src").glob("*.webp"))+[Path("img_src/logo.svg")]: _sh.copy(_f, OUT/"assets/img"/_f.name)
     write("googlec83941e27e14c896.html", "google-site-verification: googlec83941e27e14c896.html")
-    urls = [("/", TODAY), ("/guides/", TODAY), ("/about/", TODAY)]
+    urls = [("/", SITE_UPDATED), ("/guides/", SITE_UPDATED), ("/about/", TODAY)]
     for a in ARTICLES:
         path = f"/guides/{a['slug']}/"
-        urls.append((path, TODAY))
+        d = a.get("date", TODAY)
+        urls.append((path, d))
         trade_name = TRADES[a["trade"]][0]
         toc = "".join(f"<li><a href='#s{i}'>{esc(h)}</a></li>" for i,(h,_) in enumerate(a["sections"]))
         secs = "".join(f"<h2 id='s{i}'>{esc(h)}</h2>{b}" for i,(h,b) in enumerate(a["sections"]))
         faq = "".join(f"<h3>{esc(q)}</h3><p>{esc(ans)}</p>" for q,ans in a["faq"])
         cards = "".join(card(k) for k in a["products"])
-        body = (f"<p class='meta'><a href='/guides/'>Guides</a> &rsaquo; {esc(trade_name)} &middot; Updated {TODAY}</p>"
+        body = (f"<p class='meta'><a href='/guides/'>Guides</a> &rsaquo; {esc(trade_name)} &middot; Updated {d}</p>"
                 f"<h1>{esc(a['h1'])}</h1>"
                 f"<figure class='hero-img'><img src='/assets/img/{a['slug']}.webp' alt='{esc(HERO_ALT[a['slug']])}' width='1392' height='800' fetchpriority='high'></figure>"
                 f"{a['intro']}"
@@ -407,7 +442,7 @@ def build():
         first_img = f"{BASE}/assets/img/{a['slug']}.webp"
         jsonld = [
           {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],
-           "datePublished":TODAY,"dateModified":TODAY,"mainEntityOfPage":BASE+path,
+           "datePublished":d,"dateModified":d,"mainEntityOfPage":BASE+path,
            "author":{"@type":"Organization","name":"WorkbenchGoodsCo","url":SHOP},
            "publisher":{"@type":"Organization","name":"WorkbenchGoodsCo","url":BASE}},
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -428,7 +463,7 @@ def build():
         "/guides/", f"<div class='wrap'><p class='meta'>The Library</p><h1>Guides and Cheat Sheets</h1><p class='lead'>Free quick references for the trades and hobbies we make gifts for.</p>{groups}</div>", wide=True))
 
     # home
-    latest = "".join(gcard(a) for a in ARTICLES[::-1][:6])
+    latest = "".join(gcard(a) for a in sorted(ARTICLES[::-1], key=lambda a: a.get("date", TODAY), reverse=True)[:6])
     shopcards = "".join(card(k) for k in ["tail_hat","sparky_hat","jomp_hoodie","apron"])
     home = (f"<section class='hero'><div class='wrap'><p class='eyebrow'>Field guides &amp; gifts for the trades</p>"
             f"<h1>For people who work <em>with their hands</em></h1>"
